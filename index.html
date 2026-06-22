@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JCC 受講後アンケート レポート（2026/6/21-22）</title>
+<style>
+  :root{
+    --ink:#1a2230; --sub:#5b6678; --line:#e4e8ef; --bg:#f5f7fa;
+    --navy:#1f3a5f; --blue:#2f6fb0; --teal:#1f8a8a;
+    --green:#2e9e6b; --amber:#d99100; --red:#d2453f;
+    --soft:#eef3f9;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 80px;}
+  header{background:linear-gradient(135deg,#1f3a5f,#2f6fb0);color:#fff;padding:44px 20px 38px;}
+  header .inner{max-width:1040px;margin:0 auto;}
+  header .tag{font-size:12px;letter-spacing:.18em;opacity:.85;font-weight:600;}
+  header h1{margin:8px 0 6px;font-size:27px;letter-spacing:.01em;}
+  header p{margin:0;opacity:.9;font-size:14px;}
+  header .meta{margin-top:18px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;}
+  header .meta b{font-size:21px;display:block;font-weight:700;}
+  header .meta span{opacity:.82;}
+
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin-top:24px;box-shadow:0 1px 2px rgba(20,30,50,.04);}
+  h2{font-size:19px;margin:0 0 4px;display:flex;align-items:center;gap:10px;}
+  h2 .no{display:inline-flex;width:28px;height:28px;border-radius:8px;
+    background:var(--navy);color:#fff;font-size:14px;align-items:center;justify-content:center;font-weight:700;}
+  h2 small{font-size:12px;color:var(--sub);font-weight:400;}
+  .lead{color:var(--sub);font-size:14px;margin:6px 0 20px;}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:var(--soft);}
+  .kpi .label{font-size:12px;color:var(--sub);font-weight:600;}
+  .kpi .val{font-size:32px;font-weight:800;line-height:1.1;margin:6px 0 2px;color:var(--navy);}
+  .kpi .val span{font-size:14px;color:var(--sub);font-weight:600;}
+  .kpi .note{font-size:11.5px;color:var(--sub);}
+  .kpi.weak{background:#fff5f1;border-color:#f3d3c8;}
+  .kpi.weak .val{color:var(--red);}
+
+  .bar{height:9px;border-radius:6px;background:#e9eef4;margin-top:8px;overflow:hidden;}
+  .bar i{display:block;height:100%;border-radius:6px;}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+  th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f0f3f8;color:var(--navy);font-size:12px;font-weight:700;
+    position:sticky;top:0;}
+  td.num{text-align:center;font-variant-numeric:tabular-nums;font-weight:700;width:54px;}
+  tr:last-child td{border-bottom:none;}
+  .score{display:inline-block;min-width:30px;padding:2px 8px;border-radius:20px;
+    font-weight:700;font-size:12.5px;text-align:center;}
+  .s-hi{background:#e3f4ec;color:#1f7a52;}
+  .s-mid{background:#fdf3df;color:#a06b00;}
+  .s-low{background:#fae0de;color:#b6332e;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .card h3{margin:0 0 8px;font-size:15px;}
+  .card.good h3{color:var(--green);}
+  .card.ops h3{color:var(--blue);}
+  ul{margin:6px 0 0;padding-left:18px;}
+  li{margin-bottom:7px;font-size:13.5px;}
+  .q{color:var(--sub);font-size:12.5px;}
+
+  .pri{border-left:4px solid;border-radius:8px;padding:12px 16px;margin-bottom:12px;background:#fafbfd;}
+  .pri.p1{border-color:var(--red);}
+  .pri.p2{border-color:var(--amber);}
+  .pri.p3{border-color:var(--blue);}
+  .pri .h{font-weight:700;font-size:14.5px;margin-bottom:3px;}
+  .pri .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;margin-right:8px;}
+  .p1 .badge{background:var(--red);}.p2 .badge{background:var(--amber);}.p3 .badge{background:var(--blue);}
+
+  .tier{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;color:#fff;}
+  .t1{background:var(--red);}.t2{background:var(--amber);}.t3{background:var(--teal);}
+
+  .seg{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:11.5px;
+    color:#fff;font-weight:700;margin-top:10px;}
+  .seg div{display:flex;align-items:center;justify-content:center;}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px;}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+
+  .foot{color:var(--sub);font-size:12px;margin-top:26px;text-align:center;}
+  .note-box{background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 16px;font-size:13px;color:#7a5a14;margin-top:14px;}
+  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="tag">JCC 受講後アンケート 分析レポート</div>
+    <h1>2026年6月21日〜22日 回答分析</h1>
+    <p>最新コホート（チーム名空欄群）の受講後アンケートを全件抽出・集計</p>
+    <div class="meta">
+      <div><b>71</b><span>有効回答数</span></div>
+      <div><b>2026/6/21–22</b><span>対象期間</span></div>
+      <div><b>23</b><span>設問数</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- KPI -->
+  <section>
+    <h2><span class="no">K</span>主要KPI <small>すべて10点満点</small></h2>
+    <p class="lead">コーチ・運営満足度が総合満足度をわずかに上回り、「人の関わり」が満足の核。主体性を引き出せた度だけが突出して低く、最大の伸びしろ。</p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">総合満足度</div>
+        <div class="val">9.15<span>/10</span></div>
+        <div class="note">9点以上 73%／満点 55%</div>
+        <div class="bar"><i style="width:91.5%;background:var(--green);"></i></div>
+      </div>
+      <div class="kpi">
+        <div class="label">チームコーチ・運営満足度</div>
+        <div class="val">9.20<span>/10</span></div>
+        <div class="note">満点(10) 61%（43名）</div>
+        <div class="bar"><i style="width:92%;background:var(--green);"></i></div>
+      </div>
+      <div class="kpi">
+        <div class="label">自己変容実感</div>
+        <div class="val">8.49<span>/10</span></div>
+        <div class="note">受講前比の変化度</div>
+        <div class="bar"><i style="width:84.9%;background:var(--blue);"></i></div>
+      </div>
+      <div class="kpi weak">
+        <div class="label">メンバーの主体性を引き出せた度</div>
+        <div class="val">7.10<span>/10</span></div>
+        <div class="note">唯一の弱点 / 次の打ち手領域</div>
+        <div class="bar"><i style="width:71%;background:var(--red);"></i></div>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);">創発・自走（組織変化の実感）の分布</div>
+      <div class="seg">
+        <div style="width:25.4%;background:#1f7a52;">明確 18</div>
+        <div style="width:22.5%;background:#2e9e6b;">全体的 16</div>
+        <div style="width:42.3%;background:#7eb6a0;">一部 30</div>
+        <div style="width:8.5%;background:#d2453f;">変化なし 6</div>
+        <div style="width:1.4%;background:#b9c2cf;"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#1f7a52;"></i>明確に変化 25%</span>
+        <span><i style="background:#2e9e6b;"></i>全体的に進行 23%</span>
+        <span><i style="background:#7eb6a0;"></i>一部に変化 42%</span>
+        <span><i style="background:#d2453f;"></i>変化なし 8%</span>
+        <span><i style="background:#b9c2cf;"></i>その他 1%</span>
+      </div>
+      <p class="lead" style="margin-top:10px;">何らかの組織変化を実感＝90%。ただし「明確」は25%に留まり、本人の変容（8.49）が組織波及（主体性7.10）まで届いていないのが実態。</p>
+    </div>
+  </section>
+
+  <!-- 観点1 マーケ -->
+  <section>
+    <h2><span class="no">1</span>マーケで活かせる指標</h2>
+    <p class="lead">「数値訴求」「事例コンテンツの母数」「アップセル見込み」の3つが即活用可能。</p>
+
+    <div class="grid2">
+      <div class="card good">
+        <h3>事例コンテンツの母数（最重要資産）</h3>
+        <table>
+          <tr><th>掲載可否</th><th>「可」件数</th><th>割合</th></tr>
+          <tr><td>実名掲載</td><td class="num"><span class="score s-hi">52</span></td><td>73%</td></tr>
+          <tr><td>動画インタビュー協力</td><td class="num"><span class="score s-hi">52</span></td><td>73%</td></tr>
+        </table>
+        <p class="q" style="margin-top:10px;">自由記述（変化エピソード）が極めて濃い。売上125〜300%成長／独立・起業／昇進／新規事業立ち上げ／有償コーチング受注（44万円×3名）／退職率ゼロ化 など、ビフォーアフター素材の宝庫。</p>
+      </div>
+      <div class="card good">
+        <h3>アップセル／LTVシグナル</h3>
+        <div class="seg" style="margin-top:4px;">
+          <div style="width:55%;background:#2e9e6b;">興味あり 39</div>
+          <div style="width:8.5%;background:#1f7a52;">受講済 6</div>
+          <div style="width:36.5%;background:#c3ccd7;color:#5b6678;">なし 26</div>
+        </div>
+        <p class="q" style="margin-top:10px;"><b style="color:var(--green);">組織開発コース「興味あり」55%（39名）</b>＋すでに受講済み6名。<br>「興味あり × 高満足 × 撮影OK」が重なる層は次商材の最有力リードかつ事例化候補。リスト化して営業に即連携可能。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <b>数値訴求の使い方</b>：総合満足度 9.2／コーチ満足度 9.2／9点以上73% は広告・LPの実績バッジに利用可。ただし本文直書きは避け、JCC側のファクト集に登録して運用（キャリスピと同方式）。
+    </div>
+  </section>
+
+  <!-- 観点2 運営 -->
+  <section>
+    <h2><span class="no">2</span>運営・講座最適化の観点</h2>
+    <p class="lead">複数名が「改善点」に明記した構造課題を優先度順に整理。</p>
+
+    <div class="pri p1">
+      <div class="h"><span class="badge">最優先</span>チーム／コーチ間の品質・関与量のばらつき</div>
+      <div class="q">12名以上が明記した最大テーマ。「チーム毎に結果が大きく異なる」「接触回数にばらつき」「北極星チームはセッション合格者0」「他チームコーチに疑念」。満足の核が"人"である以上、ここのばらつきが低評価と離脱の主因。<br><b>打ち手：コーチガイドライン／品質基準／最低接触回数の標準化。</b></div>
+    </div>
+    <div class="pri p1">
+      <div class="h"><span class="badge">即対応</span>コンプライアンス／個人情報</div>
+      <div class="q">「スプレッドシートで一時的に個人情報が閲覧可能だった」（冬至ほか、過去回でも同種指摘）。運営リスクとして即是正。</div>
+    </div>
+    <div class="pri p2">
+      <div class="h"><span class="badge">仕組み</span>認定基準の不透明さ</div>
+      <div class="q">「認定基準がチームで違う」「基準を明確に」（仲川・平・和田・関 ほか）。標準化・透明化が必要。</div>
+    </div>
+    <div class="pri p3">
+      <div class="h"><span class="badge">体験設計</span>アーカイブ・講義設計</div>
+      <div class="q">アーカイブ視聴期間延長／DL希望（7名以上）。講義タイトルと内容の不一致、目次なしで復習しづらい。事前の所要時間・スケジュール案内の不足。</div>
+    </div>
+    <div class="pri p3">
+      <div class="h"><span class="badge">ケア</span>メンタル／セーフティネット</div>
+      <div class="q">不安定な受講者対応・コーチ不在期のケア役不在。エントリーマネジメントの強化余地。</div>
+    </div>
+  </section>
+
+  <!-- 観点3 バイネーム -->
+  <section>
+    <h2><span class="no">3</span>バイネーム：評価が低かった人</h2>
+    <p class="lead">平均が9点台と高いため、相対的に低い＝要フォロー対象を3層で特定。最優先で本人に当てるべき順。</p>
+
+    <table>
+      <tr>
+        <th>層</th><th>氏名</th><th>総合</th><th>変容</th><th>コーチ</th><th>主体性</th><th>声・背景</th>
+      </tr>
+      <tr>
+        <td><span class="tier t1">Tier1</span></td>
+        <td><b>鄭龍云</b></td>
+        <td class="num"><span class="score s-low">5</span></td>
+        <td class="num"><span class="score s-low">3</span></td>
+        <td class="num"><span class="score s-low">3</span></td>
+        <td class="num"><span class="score s-low">3</span></td>
+        <td class="q">「体験しただけ」「事前説明（が課題）」。創発＝変化なし。実名不可。期待値ギャップ／ほぼ未関与の離脱予備軍。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t1">Tier1</span></td>
+        <td><b>掛川英俊</b></td>
+        <td class="num"><span class="score s-low">5</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-low">5</span></td>
+        <td class="num"><span class="score s-mid">6</span></td>
+        <td class="q">「チーム毎に結果が大きく異なる」「コーチの関わり・接触回数にばらつき」。コーチ品質問題の被害者。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t2">Tier2</span></td>
+        <td><b>田川賢三</b></td>
+        <td class="num"><span class="score s-low">6</span></td>
+        <td class="num"><span class="score s-mid">7</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="q">「オフライン講義がもう一度あると良い」。実名不可。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t2">Tier2</span></td>
+        <td><b>吉川秀克</b></td>
+        <td class="num"><span class="score s-low">6</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="q">「人的資本の話はいらなかった」「組織コーチングの適用具体例が欲しい」。実名不可。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t2">Tier2</span></td>
+        <td><b>土井崚資</b></td>
+        <td class="num"><span class="score s-mid">7</span></td>
+        <td class="num"><span class="score s-low">5</span></td>
+        <td class="num"><span class="score s-hi">10</span></td>
+        <td class="num"><span class="score s-mid">7</span></td>
+        <td class="q">コーチ評価は高いが自己変容が浅い。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t3">Tier3</span></td>
+        <td><b>笠井美波</b></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-low">5</span></td>
+        <td class="num"><span class="score s-low">4</span></td>
+        <td class="q">創発＝変化なし。転職直後で「これから」の状態。</td>
+      </tr>
+      <tr>
+        <td><span class="tier t3">Tier3</span></td>
+        <td><b>山中信和</b></td>
+        <td class="num"><span class="score s-hi">8</span></td>
+        <td class="num"><span class="score s-hi">10</span></td>
+        <td class="num"><span class="score s-mid">6</span></td>
+        <td class="num"><span class="score s-mid">7</span></td>
+        <td class="q">「担当コーチによってセッションの取り組み方・観点転送が異なる」。</td>
+      </tr>
+    </table>
+
+    <div class="note-box">
+      <b>補足（低評価とは性質が異なる要観察層）</b>：山岡寛延・椎野雅貴・中澤俊之 は総合は高いが「組織変化＝感じられない」。内容は「自分がまだ組織に関われていない／これから」型で、不満ではなく時間軸の問題。フォローは必要だが当て方は別。
+    </div>
+  </section>
+
+  <p class="foot">
+    出典：JCC 受講後アンケート（回答）／対象 2026年6月21日〜22日 全71件<br>
+    G〜J列（あり方・スキル等の項目別変化）は数値と選択肢テキストが混在し回答間で尺度が不安定なため、定量集計は D（総合）・F（変容）・L（主体性）・O（コーチ運営）・M（創発自走）に限定。
+  </p>
+
+</div>
+</body>
+</html>
